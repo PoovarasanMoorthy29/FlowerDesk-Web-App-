@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FlowerDesk </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        /* Special Dashboard Elements */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th, .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .data-table th {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .data-table td {
+            font-size: 0.9rem;
+        }
+
+        .data-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        /* Notifications Panel */
+        .notifications-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .notification-item {
+            background-color: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .notification-item:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-color: var(--border-dark-hover);
+        }
+
+        .notification-item.unread {
+            background-color: rgba(99, 102, 241, 0.05);
+            border-left: 3px solid var(--primary);
+        }
+
+        .notification-icon-container {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .notification-icon-container.info { background-color: rgba(14, 165, 233, 0.1); color: var(--info); }
+        .notification-icon-container.success { background-color: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .notification-icon-container.warning { background-color: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .notification-icon-container.danger { background-color: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+        .notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-grow: 1;
+        }
+
+        .notification-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .notification-msg {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .notification-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .notification-actions {
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .notification-item:hover .notification-actions {
+            opacity: 1;
+        }
+
+        .notification-action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 4px;
+            transition: var(--transition-smooth);
+        }
+
+        .notification-action-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .quick-actions-panel {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Dynamic Sidebar Injection -->
+        <aside class="sidebar" id="sidebar-inject"></aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dynamic Header Navbar Injection -->
+            <header class="main-header" id="header-inject"></header>
+
+            <!-- Main Scrollable Content -->
+            <div class="content-body fade-in-up">
+                <!-- Premium Floating Welcome Header Banner -->
+                <div class="card welcome-card">
+                    <div class="welcome-text">
+                        <h2 id="welcome-title">Loading workspace...</h2>
+                        <p>Track your raised tickets, manage notifications, and update support tasks instantly.</p>
+                    </div>
+                    <div>
+                        <a href="create-ticket.html" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Raise Support Ticket</a>
+                    </div>
+                </div>
+
+                <!-- KPI Metrics Cards Grid -->
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon primary"><i class="fas fa-ticket-alt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-total">0</span>
+                            <span class="stat-label">Total Tickets</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon warning"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-pending">0</span>
+                            <span class="stat-label">Pending Review</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon success"><i class="fas fa-check-double"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-resolved">0</span>
+                            <span class="stat-label">Resolved tickets</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Layout Grid -->
+                <div class="dashboard-grid">
+                    <!-- Left Section: Recent Tickets Submitted -->
+                    <div class="card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 700;">My Recent Tickets</h3>
+                            <a href="tickets.html" style="font-size: 0.85rem; color: var(--primary); text-decoration:none; font-weight:600;">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Title</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Created Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tickets-table-body">
+                                    <tr>
+                                        <td colspan="6" style="text-align:center; color:var(--text-secondary); padding: 40px 0;">
+                                            <div class="spinner" style="margin: 0 auto 12px;"></div>
+                                            Loading recent tickets...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Section: System Notifications and Alert Center -->
+                    <div class="card" id="notifications-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 700;">Alert Notifications</h3>
+                            <button id="mark-all-read-btn" style="background:none; border:none; font-size:0.85rem; color:var(--primary); font-weight:600; cursor:pointer;">Mark All Read</button>
+                        </div>
+                        <div class="notifications-panel" id="notifications-panel-inject">
+                            <div style="text-align:center; color:var(--text-secondary); padding:40px 0;">
+                                <div class="spinner" style="margin: 0 auto 12px;"></div>
+                                Loading system alerts...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts Injection -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

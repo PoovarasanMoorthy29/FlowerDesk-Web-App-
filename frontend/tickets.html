@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tickets - FlowerDesk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .filter-bar {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-wrapper .form-control {
+            padding-left: 44px;
+            width: 100%;
+        }
+
+        .filter-select {
+            min-width: 150px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th, .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .data-table th {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .data-table td {
+            font-size: 0.9rem;
+        }
+
+        .data-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Dynamic Sidebar Injection -->
+        <aside class="sidebar" id="sidebar-inject"></aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dynamic Header Navbar Injection -->
+            <header class="main-header" id="header-inject"></header>
+
+            <!-- Main Scrollable Content -->
+            <div class="content-body fade-in-up">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+                        <div>
+                            <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom:4px;">My Support Tickets</h2>
+                            <p style="color:var(--text-secondary); font-size:0.9rem;">Browse, search, and examine detail states of all support queries submitted by you.</p>
+                        </div>
+                        <a href="create-ticket.html" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Raise Ticket</a>
+                    </div>
+
+                    <!-- Live Filters and Search -->
+                    <div class="filter-bar">
+                        <div class="search-wrapper">
+                            <input class="form-control" type="text" id="ticket-search" placeholder="Search ticket subjects or categories...">
+                            <i class="fas fa-search"></i>
+                        </div>
+
+                        <select class="form-control filter-select" id="filter-status">
+                            <option value="ALL">All Statuses</option>
+                            <option value="OPEN">Open</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="RESOLVED">Resolved</option>
+                            <option value="CLOSED">Closed</option>
+                        </select>
+
+                        <select class="form-control filter-select" id="filter-priority">
+                            <option value="ALL">All Priorities</option>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                            <option value="CRITICAL">Critical</option>
+                        </select>
+                    </div>
+
+                    <!-- Tickets Data Table -->
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Created Date</th>
+                                    <th>Assignee</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tickets-table-body">
+                                <tr>
+                                    <td colspan="8" style="text-align:center; color:var(--text-secondary); padding: 50px 0;">
+                                        <div class="spinner" style="margin: 0 auto 12px;"></div>
+                                        Loading tickets log...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts Injection -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tickets.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - FlowerDesk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Dynamic Sidebar Injection -->
+        <aside class="sidebar" id="sidebar-inject"></aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dynamic Header Navbar Injection -->
+            <header class="main-header" id="header-inject"></header>
+
+            <!-- Main Scrollable Content -->
+            <div class="content-body fade-in-up">
+                <div style="max-width: 650px; margin: 0 auto;">
+                    <div class="card" style="position:relative; overflow:hidden;">
+                        <!-- Glowing Header Accent -->
+                        <div style="height:100px; background: linear-gradient(135deg, var(--primary), var(--secondary)); margin: -24px -24px 40px; display:flex; align-items:flex-end; padding:24px;">
+                        </div>
+
+                        <!-- User Profile Avatar Holder -->
+                        <div style="display:flex; gap:20px; align-items:center; margin-bottom:30px;">
+                            <img class="user-avatar" id="profile-avatar-display" src="https://api.dicebear.com/7.x/bottts/svg?seed=flowerdesk" alt="Avatar" style="width:80px; height:80px; border-width:3px; margin-top:-60px; z-index:5; background-color:var(--surface-dark-card);">
+                            <div>
+                                <h2 style="font-size: 1.3rem; font-weight:700;" id="profile-full-name">User Name</h2>
+                                <span style="font-size:0.85rem; color:var(--text-secondary);" id="profile-email-label">user@flowerdesk.com</span>
+                            </div>
+                        </div>
+
+                        <form id="profile-edit-form" onsubmit="handleProfileSubmit(event)">
+                            <div class="form-grid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px;">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="username-static">Username</label>
+                                    <input class="form-control" type="text" id="username-static" disabled style="opacity: 0.6; cursor: not-allowed;">
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="email-static">Email Address</label>
+                                    <input class="form-control" type="text" id="email-static" disabled style="opacity: 0.6; cursor: not-allowed;">
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="profile-firstName">First Name</label>
+                                    <input class="form-control" type="text" id="profile-firstName" required autocomplete="given-name">
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="profile-lastName">Last Name</label>
+                                    <input class="form-control" type="text" id="profile-lastName" required autocomplete="family-name">
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="profile-department">Department / Team</label>
+                                    <input class="form-control" type="text" id="profile-department" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="profile-phoneNumber">Contact Number</label>
+                                    <input class="form-control" type="text" id="profile-phoneNumber" required autocomplete="tel">
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 28px;">
+                                <label class="form-label" for="profile-avatarUrl">Profile Avatar Image URL</label>
+                                <input class="form-control" type="url" id="profile-avatarUrl" placeholder="https://example.com/avatar.jpg" oninput="previewAvatarUrl()">
+                            </div>
+
+                            <div style="display:flex; justify-content:flex-end;">
+                                <button class="btn btn-primary" type="submit">Update Information <i class="fas fa-save"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts Injection -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

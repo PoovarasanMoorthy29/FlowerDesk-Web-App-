@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - FlowerDesk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background: radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.12) 0%, rgba(9, 13, 22, 0) 60%), radial-gradient(circle at top left, rgba(99, 102, 241, 0.12) 0%, rgba(9, 13, 22, 0) 60%), var(--bg-dark);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            background-color: var(--surface-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .auth-logo i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: initial;
+            color: #fff;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+
+        .auth-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .auth-footer a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card fade-in-up">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>FlowerDesk</span>
+                </div>
+                <h2 class="auth-title">Create Account</h2>
+                <p class="auth-subtitle">Register to submit and track support queries</p>
+            </div>
+
+            <form id="register-form" onsubmit="handleRegisterSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input class="form-control" type="text" id="username" placeholder="Username" required autocomplete="username">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input class="form-control" type="email" id="email" placeholder="example@flowerdesk.com" required autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input class="form-control" type="password" id="password" placeholder="Min 6 characters" required autocomplete="new-password">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First Name</label>
+                        <input class="form-control" type="text" id="firstName" placeholder="First Name" required autocomplete="given-name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last Name</label>
+                        <input class="form-control" type="text" id="lastName" placeholder="Last Name" required autocomplete="family-name">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="department">Department</label>
+                        <input class="form-control" type="text" id="department" placeholder="e.g. Sales, Marketing" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phoneNumber">Phone Number</label>
+                        <input class="form-control" type="tel" id="phoneNumber" placeholder="e.g. +1 (555) 0199" required autocomplete="tel">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="role">Account Role Type</label>
+                        <select class="form-control" id="role" required style="cursor: pointer;">
+                            <option value="USER" selected>Standard User (Can raise support tickets)</option>
+                            <option value="AGENT">IT Support Agent (Can resolve support queue)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" type="submit" style="width: 100%; padding: 14px;">Sign Up</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Injection -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        async function handleRegisterSubmit(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const department = document.getElementById('department').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const role = document.getElementById('role').value;
+
+            if (password.length < 6) {
+                Utils.showToast('Validation Error', 'Password must be at least 6 characters.', 'warning');
+                return;
+            }
+
+            const userData = {
+                username,
+                email,
+                password,
+                firstName,
+                lastName,
+                department,
+                phoneNumber,
+                role
+            };
+
+            await Auth.register(userData);
+        }
+    </script>
+</body>
+</html>

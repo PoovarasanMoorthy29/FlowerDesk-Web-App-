@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Workspace - FlowerDesk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .tabs-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-dark);
+            padding-bottom: 1px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 12px 20px;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th, .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .data-table th {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .data-table td {
+            font-size: 0.9rem;
+        }
+
+        .data-table tr:hover td {
+            background-color: rgba(255, 255, 255, 0.01);
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Dynamic Sidebar Injection -->
+        <aside class="sidebar" id="sidebar-inject"></aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dynamic Header Navbar Injection -->
+            <header class="main-header" id="header-inject"></header>
+
+            <!-- Main Scrollable Content -->
+            <div class="content-body fade-in-up">
+                <!-- Portal Welcome KPI Metrics -->
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon primary"><i class="fas fa-user-clock"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="agent-active-count">0</span>
+                            <span class="stat-label">My Active Tickets</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon warning"><i class="fas fa-inbox"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="queue-count">0</span>
+                            <span class="stat-label">Unassigned Queue</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon success"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="global-resolved-count">0</span>
+                            <span class="stat-label">Global Resolved</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Management -->
+                <div class="card">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" id="tab-assigned" onclick="switchTab('assigned')">My Assigned Tickets</button>
+                        <button class="tab-btn" id="tab-queue" onclick="switchTab('queue')">Unassigned Queue</button>
+                        <button class="tab-btn" id="tab-all" onclick="switchTab('all')">All Support Tickets</button>
+                    </div>
+
+                    <!-- Filter search inside tab -->
+                    <div style="margin-bottom:20px; display:flex; gap:16px;">
+                        <div class="search-wrapper" style="position:relative; flex-grow:1; max-width:400px;">
+                            <input class="form-control" type="text" id="agent-search" placeholder="Search ticket titles or departments..." style="padding-left:44px; width:100%;" oninput="applyAgentFilters()">
+                            <i class="fas fa-search" style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--text-muted);"></i>
+                        </div>
+                    </div>
+
+                    <!-- Tickets List Table -->
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Department</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Reporter</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="agent-table-body">
+                                <tr>
+                                    <td colspan="8" style="text-align:center; padding: 40px 0; color:var(--text-secondary);">
+                                        <div class="spinner" style="margin: 0 auto 12px;"></div>
+                                        Syncing agent queue...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Agent Resolution Modal Popup -->
+    <div class="modal" id="resolve-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Resolve Ticket</h3>
+                <button class="modal-close" onclick="closeResolveModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="resolve-form" onsubmit="handleResolveSubmit(event)">
+                <input type="hidden" id="resolve-ticket-id">
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label class="form-label" for="resolution-notes">Resolution Remarks</label>
+                    <textarea class="form-control" id="resolution-notes" placeholder="Explain the root cause of the issue, what actions were taken to fix it, or instructions for the user..." required style="min-height: 120px;"></textarea>
+                </div>
+                <div style="display:flex; gap:12px; justify-content:flex-end;">
+                    <button class="btn btn-secondary" type="button" onclick="closeResolveModal()">Cancel</button>
+                    <button class="btn btn-success" type="submit">Post Resolution & Complete <i class="fas fa-check-double"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts Injection -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/agent.js"></script>
+</body>
+</html>

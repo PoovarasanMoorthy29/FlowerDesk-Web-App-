@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Detail - FlowerDesk </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .meta-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-dark);
+            padding-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .meta-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .meta-value {
+            font-weight: 700;
+        }
+
+        .resolution-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .rating-display {
+            display: flex;
+            gap: 4px;
+            font-size: 1.25rem;
+            color: var(--warning);
+        }
+
+        @media (max-width: 900px) {
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Dynamic Sidebar Injection -->
+        <aside class="sidebar" id="sidebar-inject"></aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Dynamic Header Navbar Injection -->
+            <header class="main-header" id="header-inject"></header>
+
+            <!-- Main Scrollable Content -->
+            <div class="content-body fade-in-up">
+                <!-- Back Link -->
+                <div style="margin-bottom: 20px;">
+                    <a href="tickets.html" style="color:var(--text-secondary); text-decoration:none; font-size:0.9rem; font-weight:600;"><i class="fas fa-chevron-left"></i> Back to tickets list</a>
+                </div>
+
+                <div class="detail-layout">
+                    <!-- Left Column: Description, Resolutions, and Comments -->
+                    <div style="display:flex; flex-direction:column; gap:24px;">
+                        
+                        <!-- Core Description Card -->
+                        <div class="card">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+                                <h2 style="font-size: 1.4rem; font-weight: 700;" id="ticket-title">Loading subject...</h2>
+                                <span class="badge badge-open" id="ticket-status-badge">STATUS</span>
+                            </div>
+                            <div style="color:var(--text-muted); font-size:0.8rem; margin-bottom: 20px;">
+                                Submitted in <strong id="ticket-category" style="color:var(--text-secondary);">CATEGORY</strong> on <span id="ticket-date">DATE</span>
+                            </div>
+                            <hr style="border:0; border-top: 1px solid var(--border-dark); margin-bottom:20px;">
+                            <div style="font-size: 0.95rem; color:var(--text-secondary); white-space:pre-line; line-height: 1.6;" id="ticket-description">
+                                Loading description context...
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Agent Resolution & Customer Rating Feedback Card -->
+                        <div id="resolution-feedback-area"></div>
+
+                        <!-- Ticket Thread / Comments Section -->
+                        <div class="card">
+                            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;">Discussion Thread</h3>
+                            
+                            <!-- Scrollable Comments container -->
+                            <div class="comments-feed" id="comments-thread-inject">
+                                <div style="text-align:center; padding:30px 0; color:var(--text-muted);">
+                                    Loading comments thread...
+                                </div>
+                            </div>
+
+                            <!-- Comment Input Form -->
+                            <form id="comment-form" onsubmit="handleCommentSubmit(event)" style="margin-top: 24px; display:flex; gap:12px; align-items:flex-start;">
+                                <input class="form-control" type="text" id="comment-input" placeholder="Type a message or response..." style="flex-grow:1;" autocomplete="off" required>
+                                <button class="btn btn-primary" type="submit" style="padding:12px 20px;" id="comment-submit-btn"><i class="fas fa-paper-plane"></i> Send</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Sidebar metadata (Status, priority, assigned agent) -->
+                    <div style="display:flex; flex-direction:column; gap:24px;">
+                        <div class="card">
+                            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 20px;">Ticket Metadata</h3>
+                            <ul class="meta-list">
+                                <li class="meta-item">
+                                    <span class="meta-label">Ticket ID</span>
+                                    <span class="meta-value" id="meta-id">#0</span>
+                                </li>
+                                <li class="meta-item">
+                                    <span class="meta-label">Priority Weight</span>
+                                    <span class="meta-value" id="meta-priority"><span class="badge badge-low">LOW</span></span>
+                                </li>
+                                <li class="meta-item">
+                                    <span class="meta-label">Reporter</span>
+                                    <span class="meta-value" id="meta-reporter">User</span>
+                                </li>
+                                <li class="meta-item">
+                                    <span class="meta-label">Department</span>
+                                    <span class="meta-value" id="meta-department">Sales</span>
+                                </li>
+                                <li class="meta-item">
+                                    <span class="meta-label">IT Assignee</span>
+                                    <span class="meta-value" id="meta-assignee">Unassigned</span>
+                                </li>
+                                <li class="meta-item" style="border:0; padding:0;">
+                                    <span class="meta-label">Last Updated</span>
+                                    <span class="meta-value" id="meta-updated">N/A</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts Injection -->
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ticket-detail.js"></script>
+</body>
+</html>
